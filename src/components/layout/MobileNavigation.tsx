@@ -86,7 +86,7 @@ export function MobileNavigation({
         </ul>
         <div className="mt-4 px-gutter">
           <Link
-            href="/#contact"
+            href="/contact"
             onClick={onClose}
             className="flex w-full items-center justify-center gap-2 rounded-md bg-muted-teal-600 px-4 py-3 text-sm font-semibold text-honeydew-50 transition-colors hover:bg-muted-teal-700"
           >

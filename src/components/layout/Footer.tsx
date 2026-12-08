@@ -36,27 +36,29 @@ function InstagramIcon() {
 // ── Link data ──────────────────────────────────────────────────────────────────
 
 const companyLinks = [
-  { label: "About Us", href: "/#about", icon: Building2 },
-  { label: "What We Do", href: "/#capabilities", icon: Workflow },
-  { label: "Products & Solutions", href: "/#hardware", icon: Package },
-  { label: "Research & Development", href: "/#research", icon: Microscope },
-  { label: "Partnerships", href: "/#partnership", icon: Handshake },
+  { label: "About Us", href: "/about", icon: Building2 },
+  { label: "What We Do", href: "/capabilities", icon: Workflow },
+  { label: "Products & Solutions", href: "/solutions", icon: Package },
+  { label: "Research & Development", href: "/research", icon: Microscope },
+  { label: "Partnerships", href: "/partnerships", icon: Handshake },
 ] as const;
 
 const exploreLinks = [
-  { label: "Engineering Capabilities", href: "/#capabilities", icon: CircuitBoard },
-  { label: "Research Projects", href: "/research", icon: Microscope },
-  { label: "Student Innovation", href: "/#research", icon: GraduationCap },
-  { label: "Academic Collaboration", href: "/#research", icon: University },
-  { label: "Innovation & Prototyping", href: "/#research", icon: Lightbulb },
+  { label: "Industries", href: "/industries", icon: Building2 },
+  { label: "Insights", href: "/insights", icon: Lightbulb },
+  { label: "Engineering Capabilities", href: "/capabilities", icon: CircuitBoard },
+  { label: "Research Projects", href: "/research/projects", icon: Microscope },
+  { label: "Student Innovation", href: "/research#student-innovation", icon: GraduationCap },
+  { label: "Academic Collaboration", href: "/research#academic-collaboration", icon: University },
+  { label: "Innovation & Prototyping", href: "/capabilities#prototyping-product-engineering", icon: Lightbulb },
 ] as const;
 
 const connectLinks = [
-  { label: "Contact Us", href: "/#contact", icon: Mail },
-  { label: "Industrial Partnerships", href: "/#partnership", icon: Handshake },
-  { label: "Project Enquiries", href: "/#contact", icon: ArrowUpRight },
-  { label: "Research Collaboration", href: "/#contact", icon: University },
-  { label: "Careers", href: "/#contact", icon: Building2 },
+  { label: "Contact Us", href: "/contact", icon: Mail },
+  { label: "Industrial Partnerships", href: "/partnerships#industrial-partnerships", icon: Handshake },
+  { label: "Project Enquiries", href: "/contact", icon: ArrowUpRight },
+  { label: "Research Collaboration", href: "/contact", icon: University },
+  { label: "Careers", href: "/contact", icon: Building2 },
 ] as const;
 
 // ── Footer link styles ─────────────────────────────────────────────────────────
@@ -166,10 +168,10 @@ export function Footer() {
       <div className="flex flex-col gap-3 px-gutter py-5 text-xs text-muted-teal-500 sm:flex-row sm:items-center sm:justify-between">
         <p>© {year} {site.name}. All rights reserved.</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/privacy" className="transition-colors hover:text-honeydew-100">
+          <Link href="/legal/privacy-policy" className="transition-colors hover:text-honeydew-100">
             Privacy Policy
           </Link>
-          <Link href="/terms" className="transition-colors hover:text-honeydew-100">
+          <Link href="/legal/terms" className="transition-colors hover:text-honeydew-100">
             Terms &amp; Conditions
           </Link>
         </div>
