@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <g stroke="#505050" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="57" y="29" width="286" height="171" rx="9" stroke-dasharray="4 5" opacity=".62"/>
+    <circle cx="73" cy="45" r="4"/>
+    <circle cx="327" cy="45" r="4"/>
+    <circle cx="73" cy="184" r="4"/>
+    <circle cx="327" cy="184" r="4"/>
+    <rect x="150" y="73" width="100" height="82" rx="4"/>
+    <rect x="158" y="81" width="84" height="66" rx="3" opacity=".6"/>
+    <circle cx="168" cy="91" r="2.5"/>
+    <path d="M150 87h-18l-15-15H91m59 28h-18l-12-12H97m53 25H83m67 13h-22l-18 18H89m61-5h-13l-20 20H99"/>
+    <path d="M250 87h18l16-16h23m-57 29h26l15-15h23m-64 28h68m-68 13h27l18 18h17m-62-5h16l21 21h24"/>
+    <path d="M168 73V59l-13-13h-18m50 27V49m22 24V49m21 24V60l14-14h19m-95 109v13l-14 14h-15m48-27v27m22-27v27m21-27v13l14 14h16"/>
+    <circle cx="91" cy="72" r="2.5"/><circle cx="83" cy="113" r="2.5"/><circle cx="99" cy="159" r="2.5"/>
+    <circle cx="307" cy="71" r="2.5"/><circle cx="318" cy="113" r="2.5"/><circle cx="311" cy="160" r="2.5"/>
+    <path d="M57 211v17m286-17v17M57 221h97m92 0h97m-286 0 5-3m-5 3 5 3m281-3-5-3m5 3-5 3" opacity=".7"/>
+  </g>
+  <g fill="#454545" font-family="monospace" letter-spacing="1">
+    <text x="57" y="18" font-size="10">PCB / SIGNAL ROUTING</text>
+    <text x="200" y="225" font-size="12" text-anchor="middle">V = I × R</text>
+  </g>
+</svg>

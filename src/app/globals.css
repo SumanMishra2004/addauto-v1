@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-brick-ember-50: #feebe7;
+  --color-brick-ember-100: #fcd8cf;
+  --color-brick-ember-200: #f9b19f;
+  --color-brick-ember-300: #f78a6e;
+  --color-brick-ember-400: #f4633e;
+  --color-brick-ember-500: #f13b0e;
+  --color-brick-ember-600: #c1300b;
+  --color-brick-ember-700: #912408;
+  --color-brick-ember-800: #601806;
+  --color-brick-ember-900: #300c03;
+  --color-brick-ember-950: #220802;
+
+  --color-honeydew-50: #ebf9f2;
+  --color-honeydew-100: #d8f3e5;
+  --color-honeydew-200: #b1e7cb;
+  --color-honeydew-300: #8adbb1;
+  --color-honeydew-400: #63cf97;
+  --color-honeydew-500: #3cc37d;
+  --color-honeydew-600: #309c64;
+  --color-honeydew-700: #24754b;
+  --color-honeydew-800: #184e32;
+  --color-honeydew-900: #0c2719;
+  --color-honeydew-950: #081b12;
+
+  --color-muted-teal-50: #eef7f3;
+  --color-muted-teal-100: #ddeee7;
+  --color-muted-teal-200: #bbddce;
+  --color-muted-teal-300: #98cdb6;
+  --color-muted-teal-400: #76bc9e;
+  --color-muted-teal-500: #54ab85;
+  --color-muted-teal-600: #43896b;
+  --color-muted-teal-700: #326750;
+  --color-muted-teal-800: #224435;
+  --color-muted-teal-900: #11221b;
+  --color-muted-teal-950: #0c1813;
+
+  --color-deep-forest-50: #e5fff2;
+  --color-deep-forest-100: #ccffe6;
+  --color-deep-forest-200: #99ffcc;
+  --color-deep-forest-300: #66ffb3;
+  --color-deep-forest-400: #33ff99;
+  --color-deep-forest-500: #00ff80;
+  --color-deep-forest-600: #00cc66;
+  --color-deep-forest-700: #00994d;
+  --color-deep-forest-800: #006633;
+  --color-deep-forest-900: #00331a;
+  --color-deep-forest-950: #002412;
+
+  --color-onyx-50: #e7fef4;
+  --color-onyx-100: #cffce9;
+  --color-onyx-200: #9ff9d2;
+  --color-onyx-300: #6ef7bc;
+  --color-onyx-400: #3ef4a5;
+  --color-onyx-500: #0ef18f;
+  --color-onyx-600: #0bc172;
+  --color-onyx-700: #089156;
+  --color-onyx-800: #066039;
+  --color-onyx-900: #03301d;
+  --color-onyx-950: #022214;
+
+  --color-paper: var(--color-honeydew-50);
+  --color-surface: var(--color-muted-teal-50);
+  --color-ink: var(--color-muted-teal-950);
+  --color-copy: var(--color-muted-teal-800);
+  --color-muted: var(--color-muted-teal-700);
+  --color-line: var(--color-muted-teal-200);
+  --color-edge: var(--color-muted-teal-600);
+  --color-signal: var(--color-brick-ember-600);
+  --color-dark-copy: var(--color-muted-teal-200);
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 5rem);
+}
+
+@theme inline {
+  --font-sans: var(--font-dm);
+  --font-display: var(--font-space);
+  --font-editorial: var(--font-neuton);
+  --font-mono: var(--font-plex);
+}
