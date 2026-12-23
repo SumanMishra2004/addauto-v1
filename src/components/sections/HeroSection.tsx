@@ -1,116 +1,143 @@
-import { Bot, CircuitBoard, Cog, FlaskConical, Layers3 } from "lucide-react";
-import { site } from "@/config/site";
-import { Action, Photo } from "@/components/shared";
-import { TrustSection } from "@/components/sections/TrustSection";
-
-const chips = [
-  { icon: Cog,          label: "Automation Engineering" },
-  { icon: CircuitBoard, label: "Embedded Systems" },
-  { icon: Bot,          label: "Robotics & AI" },
-  { icon: FlaskConical, label: "R&D & Prototyping" },
-  { icon: Layers3,      label: "Product Engineering" },
-] as const;
-
-const stats = [
-  { value: "5+",    label: "Engineering Domains" },
-  { value: "R&D",   label: "Driven Innovation" },
-  { value: "360°",  label: "Technology Solutions" },
-] as const;
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate flex min-h-screen min-h-svh flex-col overflow-hidden border-b border-line bg-paper pt-(--site-header-height)">
-      <div className="relative isolate flex min-h-[max(25rem,calc(var(--meeting-y)+clamp(8rem,16vw,15rem)))] flex-1 flex-col [--meeting-y:calc(50svh-var(--site-header-height))]">
+    <section
+      id="hero"
+      aria-labelledby="hero-title"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden border-b border-line bg-paper pt-(--site-header-height)"
+    >
+      {/* Circuit trace background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/hero-circuit-traces.svg')] bg-size-[315px_240px] bg-top bg-repeat opacity-[0.07] [mask-image:linear-gradient(to_bottom,black_60%,transparent)] sm:bg-size-[480px_366px]"
+      />
 
-        {/* Circuit trace background */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-3 bg-[url('/images/hero-circuit-traces.svg')] bg-size-[315px_240px] bg-top bg-repeat opacity-[0.12] [mask-image:linear-gradient(to_bottom,black_75%,transparent)] sm:bg-size-[420px_320px] sm:opacity-[0.1]" />
+      {/* Main two-column layout */}
+      <div className="relative z-10 mx-auto flex w-full max-w-screen-xl flex-1 flex-col gap-10 px-gutter py-10 sm:py-14 lg:flex-row lg:items-center lg:gap-16 lg:py-20 xl:gap-24">
 
-        {/* Decorative SVG drawings */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-2 overflow-hidden">
-          <div className="absolute top-[clamp(2rem,7svh,3.75rem)] left-[5vw] aspect-[8/5] w-[clamp(10rem,min(62vw,29svh),20rem)] bg-[url('/images/hero-board-drawing.svg')] bg-contain bg-no-repeat opacity-[0.34] sm:top-[calc(var(--meeting-y)+clamp(3rem,6vw,6rem))] sm:left-gutter sm:w-[clamp(9rem,27vw,26rem)] sm:opacity-[0.28]" />
-          <div className="absolute top-[calc(var(--meeting-y)+clamp(5rem,8svh,7rem))] right-[4vw] aspect-[8/5] w-[clamp(10rem,min(56vw,27svh),18rem)] bg-[url('/images/hero-signal-drawing.svg')] bg-contain bg-no-repeat opacity-[0.34] sm:top-[calc(var(--meeting-y)+clamp(3.5rem,7vw,7rem))] sm:right-gutter sm:w-[clamp(9rem,27vw,26rem)] sm:opacity-[0.28]" />
-          <span className="absolute top-(--meeting-y) left-1/2 size-6 -translate-1/2 rounded-full border border-dashed border-black/30 before:absolute before:inset-x-0 before:top-1/2 before:border-t before:border-black/20 before:content-[''] after:absolute after:inset-y-0 after:left-1/2 after:border-l after:border-black/20 after:content-['']" />
-        </div>
-
-        {/* Hero image */}
-        <div className="pointer-events-none absolute inset-0 -z-1">
-          <Photo
-            src="/images/hardware-in-reach-transparent.png"
-            alt={site.heroImageAlt}
-            sizes="(max-width: 359px) 592px, (max-width: 407px) 165vw, (max-width: 639px) 672px, 113vw"
-            hero
-            className="absolute top-(--meeting-y) left-1/2 aspect-square w-[clamp(37rem,165vw,42rem)] -translate-x-1/2 -translate-y-1/2 bg-transparent sm:w-[max(113%,36rem)]"
-            imageClassName="object-contain"
-          />
-        </div>
-
-        {/* ── Top text block ───────────────────────────────────────────── */}
-        <div className="relative z-10 w-full px-gutter pt-10 text-center sm:pt-14">
+        {/* ── Left: Text content ─────────────────────────────────── */}
+        <div className="flex flex-col lg:max-w-[52%] xl:max-w-[48%]">
 
           {/* Eyebrow */}
-          <p className="mx-auto grid w-fit grid-cols-[minmax(1rem,8vw)_auto_minmax(1rem,8vw)] items-center gap-3 font-mono text-[0.62rem] font-medium leading-5 tracking-[0.15em] text-muted-teal-600 before:h-px before:bg-muted-teal-400/55 before:content-[''] after:h-px after:bg-muted-teal-400/55 after:content-[''] max-[360px]:grid-cols-[0.5rem_auto_0.5rem] max-[360px]:gap-2 max-[360px]:tracking-[0.08em] sm:gap-5 sm:text-xs sm:tracking-[0.22em]">
-            <span>ENGINEER · AUTOMATE · INNOVATE</span>
+          <p className="flex items-center gap-3 font-mono text-[0.65rem] font-medium tracking-[0.18em] text-brick-ember-600 sm:text-xs">
+            <span className="h-px w-6 shrink-0 bg-brick-ember-400" aria-hidden="true" />
+            STUDENT INNOVATION · RESEARCH · ENGINEERING
           </p>
 
           {/* Heading */}
           <h1
             id="hero-title"
-            className="mx-auto mt-3 max-w-[20ch] font-display text-[clamp(2.15rem,9.6vw,3.75rem)] font-bold leading-[0.94] tracking-[-0.055em] text-balance text-muted-teal-950 max-[360px]:text-[1.75rem] sm:mt-4 sm:text-[clamp(2rem,8.4vw,3.75rem)] lg:max-w-none lg:text-[clamp(3.75rem,min(6.15vw,9.5svh),5.625rem)]"
+            className="mt-4 font-display text-[clamp(2.4rem,7.2vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.045em] text-balance text-muted-teal-950 sm:mt-5"
           >
-            <span className="block">Engineering Ideas.</span>
-            Into <span className="text-muted-teal-500">Intelligent Reality.</span>
+            From Student Ideas<br />
+            to <span className="text-brick-ember-500">Real-World</span><br />
+            Innovation.
           </h1>
 
-          {/* Sub-headline */}
-          <p className="mx-auto mt-3 max-w-[43ch] text-sm leading-[1.45] tracking-[-0.015em] text-muted-teal-800 sm:mt-4 sm:max-w-[57ch] sm:text-base">
-            From hardware innovation to intelligent automation, we turn engineering
-            possibilities into practical technology solutions.
+          {/* Description */}
+          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-muted-teal-700 sm:mt-6 sm:text-lg">
+            We empower students and researchers through technical mentorship, project development, industry connections, and access to the resources needed to turn innovative ideas into practical solutions.
           </p>
 
-          {/* Capability chips */}
-          <div className="mx-auto mt-6 flex max-w-[42rem] flex-wrap justify-center gap-2 sm:mt-7">
-            {chips.map(({ icon: Icon, label }) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-muted-teal-200 bg-honeydew-50/80 px-3 py-1 font-mono text-[0.65rem] font-medium tracking-[0.06em] text-muted-teal-700"
-              >
-                <Icon size={11} strokeWidth={1.75} aria-hidden="true" className="text-muted-teal-500" />
-                {label}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Bottom stats + CTA ───────────────────────────────────────── */}
-        <div className="absolute bottom-8 left-1/2 z-10 w-full max-w-2xl -translate-x-1/2 px-gutter sm:bottom-12">
-
-          {/* Stat row */}
-          <div className="mb-6 flex justify-center gap-6 sm:gap-10">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <p className="font-display text-xl font-bold tracking-[-0.04em] text-muted-teal-700 sm:text-2xl">{value}</p>
+          {/* Stats row */}
+          <div className="mt-7 flex flex-wrap gap-6 border-t border-line pt-6 sm:mt-8 sm:gap-8">
+            {[
+              { value: "4", label: "Innovation Verticals" },
+              { value: "R&D", label: "Driven Mentorship" },
+              { value: "360°", label: "Student Support" },
+            ].map(({ value, label }) => (
+              <div key={label}>
+                <p className="font-display text-2xl font-bold tracking-[-0.04em] text-muted-teal-800">{value}</p>
                 <p className="mt-0.5 font-mono text-[0.6rem] tracking-[0.1em] text-muted-teal-500 uppercase sm:text-[0.65rem]">{label}</p>
               </div>
             ))}
           </div>
 
-          {/* CTA buttons */}
-          <div className="flex justify-center gap-x-3 max-[360px]:[&_a]:px-1.5 max-[360px]:[&_a]:text-[0.6875rem] max-[360px]:[&_a]:whitespace-nowrap max-[360px]:[&_a>svg]:hidden sm:gap-x-5 max-sm:[&_a]:min-h-10 max-sm:[&_a]:px-2 max-sm:[&_a]:text-xs max-sm:[&_a]:leading-4">
-            <Action href="#capabilities">Explore Our Capabilities</Action>
-            <Action href="#about" variant="link">Discover AddAuto</Action>
+          {/* CTAs */}
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+            <Button asChild variant="contrast">
+              <Link href="/#what-we-do">
+                Explore What We Do
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/partnerships">
+                Partner With Us
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
 
-        {/* Side labels (desktop only) */}
-        <p className="absolute top-[15%] right-gutter hidden border-l border-muted-teal-400/60 pl-3 font-mono text-[0.65rem] leading-5 tracking-[0.16em] text-muted-teal-600 lg:block" aria-hidden="true">
-          PRECISION<br />AUTOMATION<br />INNOVATION
-        </p>
-        <p className="absolute bottom-[12%] left-gutter hidden border-l border-muted-teal-400/60 pl-3 font-mono text-[0.65rem] leading-5 tracking-[0.16em] text-muted-teal-600 lg:block" aria-hidden="true">
-          IDEAS<br />ENGINEERED<br />INTO IMPACT
-        </p>
+        {/* ── Right: Image composition ───────────────────────────── */}
+        <div className="relative min-h-[20rem] flex-1 lg:min-h-0 lg:self-stretch">
+
+          {/* Main image */}
+          <div className="relative h-full min-h-[20rem] overflow-hidden rounded-sm border border-line bg-muted-teal-100 lg:absolute lg:inset-0 lg:min-h-0 lg:rounded-none">
+            <Image
+              src="/images/hero.webp"
+              alt="Students working on electronic prototypes and embedded systems in a research lab"
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover object-center"
+              quality={85}
+            />
+            {/* Subtle dark overlay at bottom for readability */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-muted-teal-950/40 to-transparent"
+            />
+
+            {/* Technical annotation — bottom left */}
+            <div className="absolute bottom-4 left-4 flex items-center gap-2">
+              <span className="size-2 rounded-full bg-brick-ember-500 ring-2 ring-brick-ember-500/30" aria-hidden="true" />
+              <span className="font-mono text-[0.6rem] tracking-[0.12em] text-honeydew-50 uppercase drop-shadow">
+                Research &amp; Development Lab
+              </span>
+            </div>
+          </div>
+
+          {/* Floating tag — top right (desktop) */}
+          <div
+            aria-hidden="true"
+            className="absolute -top-3 -right-3 hidden rounded-sm border border-line bg-paper px-3 py-2 shadow-sm lg:block"
+          >
+            <p className="font-mono text-[0.58rem] font-medium tracking-[0.1em] text-muted-teal-600 uppercase">
+              Innovation Ecosystem
+            </p>
+          </div>
+        </div>
       </div>
 
-      <TrustSection />
+      {/* ── Bottom strip ──────────────────────────────────────────── */}
+      <div
+        aria-hidden="true"
+        className="relative z-10 border-t border-line bg-paper px-gutter py-3"
+      >
+        <div className="mx-auto flex max-w-screen-xl flex-wrap items-center gap-x-8 gap-y-1">
+          {[
+            "Student Mentorship",
+            "Project Development",
+            "Industry Linkage",
+            "Hardware Solutions",
+            "Research & Innovation",
+          ].map((item) => (
+            <span
+              key={item}
+              className="flex items-center gap-2 font-mono text-[0.6rem] font-medium tracking-[0.1em] text-muted-teal-500 uppercase sm:text-[0.65rem]"
+            >
+              <span className="size-1 rounded-full bg-brick-ember-400" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

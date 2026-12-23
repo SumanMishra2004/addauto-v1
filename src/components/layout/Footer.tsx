@@ -1,21 +1,21 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  BookOpen,
   Building2,
   CircuitBoard,
+  FlaskConical,
   GraduationCap,
   Handshake,
   Lightbulb,
   Mail,
+  MapPin,
   Microscope,
   Package,
   University,
-  Workflow,
 } from "lucide-react";
 import { Brand } from "@/components/shared";
 import { site } from "@/config/site";
-
-// ── Social icons (inline SVG to avoid extra deps) ─────────────────────────────
 
 function LinkedInIcon() {
   return (
@@ -33,40 +33,37 @@ function InstagramIcon() {
   );
 }
 
-// ── Link data ──────────────────────────────────────────────────────────────────
-
 const companyLinks = [
-  { label: "About Us", href: "/about", icon: Building2 },
-  { label: "What We Do", href: "/capabilities", icon: Workflow },
-  { label: "Products & Solutions", href: "/solutions", icon: Package },
-  { label: "Research & Development", href: "/research", icon: Microscope },
+  { label: "About AddAuto", href: "/about", icon: Building2 },
+  { label: "What We Do", href: "/#what-we-do", icon: Lightbulb },
+  { label: "Research & Innovation", href: "/research", icon: FlaskConical },
   { label: "Partnerships", href: "/partnerships", icon: Handshake },
-] as const;
-
-const exploreLinks = [
-  { label: "Industries", href: "/industries", icon: Building2 },
-  { label: "Insights", href: "/insights", icon: Lightbulb },
-  { label: "Engineering Capabilities", href: "/capabilities", icon: CircuitBoard },
-  { label: "Research Projects", href: "/research/projects", icon: Microscope },
-  { label: "Student Innovation", href: "/research#student-innovation", icon: GraduationCap },
-  { label: "Academic Collaboration", href: "/research#academic-collaboration", icon: University },
-  { label: "Innovation & Prototyping", href: "/capabilities#prototyping-product-engineering", icon: Lightbulb },
-] as const;
-
-const connectLinks = [
   { label: "Contact Us", href: "/contact", icon: Mail },
-  { label: "Industrial Partnerships", href: "/partnerships#industrial-partnerships", icon: Handshake },
-  { label: "Project Enquiries", href: "/contact", icon: ArrowUpRight },
-  { label: "Research Collaboration", href: "/contact", icon: University },
-  { label: "Careers", href: "/contact", icon: Building2 },
 ] as const;
 
-// ── Footer link styles ─────────────────────────────────────────────────────────
+const verticalsLinks = [
+  { label: "R&D and Mentorship", href: "/research", icon: Microscope },
+  { label: "Project Development", href: "/capabilities", icon: CircuitBoard },
+  { label: "Industry Linkage", href: "/partnerships", icon: University },
+  { label: "Hardware Solutions", href: "/hardware", icon: Package },
+] as const;
+
+const researchLinks = [
+  { label: "Research Programs", href: "/research", icon: FlaskConical },
+  { label: "Project Showcase", href: "/research/projects", icon: BookOpen },
+  { label: "Student Innovation", href: "/research#student-innovation", icon: GraduationCap },
+  { label: "Insights & Articles", href: "/insights", icon: Lightbulb },
+] as const;
+
+const partnerLinks = [
+  { label: "Partner With Us", href: "/contact", icon: Handshake },
+  { label: "Academic Partnerships", href: "/partnerships#academic", icon: University },
+  { label: "Industry Partnerships", href: "/partnerships#industry", icon: Building2 },
+  { label: "Partnership Enquiry", href: "/contact", icon: ArrowUpRight },
+] as const;
 
 const footerLinkClass =
   "group flex items-center gap-2 text-sm text-muted-teal-300 transition-colors hover:text-honeydew-100";
-
-// ── Component ─────────────────────────────────────────────────────────────────
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -76,16 +73,28 @@ export function Footer() {
 
       {/* Main grid */}
       <div className="px-gutter pt-14 pb-10">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
 
-          {/* Col 1: Brand */}
+          {/* Col 1: Brand + description + social */}
           <div>
             <Brand footer />
-            <p className="mt-5 max-w-[32ch] font-editorial text-base leading-relaxed text-muted-teal-300">
-              An engineering and technology company focused on research, automation, product
-              development, and practical engineering solutions. We bring together innovation,
-              technical expertise, and collaborative research to address real-world challenges.
+            <p className="mt-5 max-w-[30ch] text-sm leading-relaxed text-muted-teal-400">
+              Bridging student innovation, research, and industry. We empower students and researchers to turn ideas into real-world impact.
             </p>
+
+            {/* Contact detail */}
+            <div className="mt-5 flex items-start gap-2 text-sm text-muted-teal-500">
+              <MapPin size={13} strokeWidth={1.5} aria-hidden="true" className="mt-0.5 shrink-0" />
+              <span>India</span>
+            </div>
+            <div className="mt-2 flex items-center gap-2 text-sm text-muted-teal-500">
+              <Mail size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+              <a href="mailto:info@addauto.in" className="transition-colors hover:text-honeydew-100">
+                info@addauto.in
+              </a>
+            </div>
+
+            {/* Social */}
             <div className="mt-6 flex items-center gap-3">
               <a
                 href="https://www.linkedin.com/company/addauto-technology"
@@ -115,9 +124,9 @@ export function Footer() {
             </h2>
             <ul className="space-y-2.5">
               {companyLinks.map(({ label, href, icon: Icon }) => (
-                <li key={href + label}>
+                <li key={label}>
                   <Link href={href} className={footerLinkClass}>
-                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500 transition-colors group-hover:text-muted-teal-300" />
+                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-600 transition-colors group-hover:text-muted-teal-400" />
                     {label}
                   </Link>
                 </li>
@@ -125,33 +134,50 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Col 3: Explore */}
-          <nav aria-label="Explore links">
-            <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted-teal-500">
-              Explore
-            </h2>
-            <ul className="space-y-2.5">
-              {exploreLinks.map(({ label, href, icon: Icon }) => (
-                <li key={href + label}>
-                  <Link href={href} className={footerLinkClass}>
-                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500 transition-colors group-hover:text-muted-teal-300" />
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {/* Col 3: Our Verticals + Research */}
+          <div className="flex flex-col gap-8">
+            <nav aria-label="Business verticals">
+              <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted-teal-500">
+                Our Verticals
+              </h2>
+              <ul className="space-y-2.5">
+                {verticalsLinks.map(({ label, href, icon: Icon }) => (
+                  <li key={label}>
+                    <Link href={href} className={footerLinkClass}>
+                      <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-600 transition-colors group-hover:text-muted-teal-400" />
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Research links">
+              <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted-teal-500">
+                Research
+              </h2>
+              <ul className="space-y-2.5">
+                {researchLinks.map(({ label, href, icon: Icon }) => (
+                  <li key={label}>
+                    <Link href={href} className={footerLinkClass}>
+                      <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-600 transition-colors group-hover:text-muted-teal-400" />
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
-          {/* Col 4: Connect */}
-          <nav aria-label="Connect links">
+          {/* Col 4: Partnerships */}
+          <nav aria-label="Partnership links">
             <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted-teal-500">
-              Connect
+              Partnerships
             </h2>
             <ul className="space-y-2.5">
-              {connectLinks.map(({ label, href, icon: Icon }) => (
-                <li key={href + label}>
+              {partnerLinks.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
                   <Link href={href} className={footerLinkClass}>
-                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500 transition-colors group-hover:text-muted-teal-300" />
+                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-600 transition-colors group-hover:text-muted-teal-400" />
                     {label}
                   </Link>
                 </li>
@@ -176,7 +202,7 @@ export function Footer() {
           </Link>
         </div>
         <p className="font-mono tracking-[0.06em] text-muted-teal-600 sm:text-right">
-          Engineering Innovation. Enabling Progress.
+          Bridging Innovation, Research &amp; Industry.
         </p>
       </div>
     </footer>
