@@ -9,7 +9,7 @@ export function CapabilitiesSection() {
       <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.04fr_1fr] lg:gap-12">
         <article className="border-y border-line">
           <Photo name="hero" alt="Microcontrollers, embedded boards, and sensors on an electronics test surface"
-            className="aspect-[1.85] bg-honeydew-100" />
+            className="aspect-[1.85] bg-surface" />
           <div className="grid grid-cols-[auto_1fr] gap-4 py-6 sm:gap-6">
             <span aria-hidden="true" className="font-mono text-3xl leading-none font-medium text-signal">01</span>
             <div>

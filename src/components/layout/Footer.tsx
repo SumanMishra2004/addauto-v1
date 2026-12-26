@@ -1,21 +1,10 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
-  Building2,
-  CircuitBoard,
-  GraduationCap,
-  Handshake,
-  Lightbulb,
-  Mail,
-  Microscope,
-  Package,
-  University,
-  Workflow,
+  ArrowUpRight, Building2, CircuitBoard, GraduationCap,
+  Handshake, Lightbulb, Mail, Microscope, Package, University, Workflow,
 } from "lucide-react";
 import { Brand } from "@/components/shared";
 import { site } from "@/config/site";
-
-// ── Social icons (inline SVG to avoid extra deps) ─────────────────────────────
 
 function LinkedInIcon() {
   return (
@@ -33,58 +22,50 @@ function InstagramIcon() {
   );
 }
 
-// ── Link data ──────────────────────────────────────────────────────────────────
-
 const companyLinks = [
-  { label: "About Us", href: "/about", icon: Building2 },
-  { label: "What We Do", href: "/capabilities", icon: Workflow },
-  { label: "Products & Solutions", href: "/solutions", icon: Package },
-  { label: "Research & Development", href: "/research", icon: Microscope },
-  { label: "Partnerships", href: "/partnerships", icon: Handshake },
+  { label: "About Us",              href: "/about",        icon: Building2  },
+  { label: "What We Do",            href: "/capabilities", icon: Workflow   },
+  { label: "Products & Solutions",  href: "/solutions",    icon: Package    },
+  { label: "Research & Development",href: "/research",     icon: Microscope },
+  { label: "Partnerships",          href: "/partnerships", icon: Handshake  },
 ] as const;
 
 const exploreLinks = [
-  { label: "Industries", href: "/industries", icon: Building2 },
-  { label: "Insights", href: "/insights", icon: Lightbulb },
-  { label: "Engineering Capabilities", href: "/capabilities", icon: CircuitBoard },
-  { label: "Research Projects", href: "/research/projects", icon: Microscope },
-  { label: "Student Innovation", href: "/research#student-innovation", icon: GraduationCap },
-  { label: "Academic Collaboration", href: "/research#academic-collaboration", icon: University },
-  { label: "Innovation & Prototyping", href: "/capabilities#prototyping-product-engineering", icon: Lightbulb },
+  { label: "Industries",                href: "/industries",                             icon: Building2  },
+  { label: "Insights",                  href: "/insights",                               icon: Lightbulb  },
+  { label: "Engineering Capabilities",  href: "/capabilities",                           icon: CircuitBoard },
+  { label: "Research Projects",         href: "/research/projects",                      icon: Microscope },
+  { label: "Student Innovation",        href: "/research#student-innovation",            icon: GraduationCap },
+  { label: "Academic Collaboration",    href: "/research#academic-collaboration",        icon: University },
+  { label: "Innovation & Prototyping",  href: "/capabilities#prototyping-product-engineering", icon: Lightbulb },
 ] as const;
 
 const connectLinks = [
-  { label: "Contact Us", href: "/contact", icon: Mail },
-  { label: "Industrial Partnerships", href: "/partnerships#industrial-partnerships", icon: Handshake },
-  { label: "Project Enquiries", href: "/contact", icon: ArrowUpRight },
-  { label: "Research Collaboration", href: "/contact", icon: University },
-  { label: "Careers", href: "/contact", icon: Building2 },
+  { label: "Contact Us",               href: "/contact",   icon: Mail        },
+  { label: "Industrial Partnerships",  href: "/partnerships#industrial-partnerships", icon: Handshake },
+  { label: "Project Enquiries",        href: "/contact",   icon: ArrowUpRight},
+  { label: "Research Collaboration",   href: "/contact",   icon: University  },
+  { label: "Careers",                  href: "/contact",   icon: Building2   },
 ] as const;
 
-// ── Footer link styles ─────────────────────────────────────────────────────────
-
 const footerLinkClass =
-  "group flex items-center gap-2 text-sm text-muted-teal-300 transition-colors hover:text-honeydew-100";
-
-// ── Component ─────────────────────────────────────────────────────────────────
+  "group flex items-center gap-2 text-sm text-charcoal-300 transition-colors hover:text-paper";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-muted-teal-950 text-honeydew-50 [&_:focus-visible]:outline-honeydew-200">
-
+    <footer className="bg-charcoal-950 text-paper [&_:focus-visible]:outline-charcoal-200">
       {/* Main grid */}
       <div className="px-gutter pt-14 pb-10">
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
 
-          {/* Col 1: Brand */}
+          {/* Brand */}
           <div>
             <Brand footer />
-            <p className="mt-5 max-w-[32ch] font-editorial text-base leading-relaxed text-muted-teal-300">
+            <p className="mt-5 max-w-[32ch] font-editorial text-base leading-relaxed text-charcoal-300">
               An engineering and technology company focused on research, automation, product
-              development, and practical engineering solutions. We bring together innovation,
-              technical expertise, and collaborative research to address real-world challenges.
+              development, and practical engineering solutions.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -92,7 +73,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="AddAuto on LinkedIn"
-                className="flex size-8 items-center justify-center rounded border border-muted-teal-700 text-muted-teal-400 transition-colors hover:border-muted-teal-400 hover:text-honeydew-100"
+                className="flex size-8 items-center justify-center rounded border border-charcoal-700 text-charcoal-400 transition-colors hover:border-ember-500 hover:text-paper"
               >
                 <LinkedInIcon />
               </a>
@@ -101,23 +82,21 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="AddAuto on Instagram"
-                className="flex size-8 items-center justify-center rounded border border-muted-teal-700 text-muted-teal-400 transition-colors hover:border-muted-teal-400 hover:text-honeydew-100"
+                className="flex size-8 items-center justify-center rounded border border-charcoal-700 text-charcoal-400 transition-colors hover:border-ember-500 hover:text-paper"
               >
                 <InstagramIcon />
               </a>
             </div>
           </div>
 
-          {/* Col 2: Company */}
+          {/* Company */}
           <nav aria-label="Company links">
-            <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted-teal-500">
-              Company
-            </h2>
+            <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-charcoal-500">Company</h2>
             <ul className="space-y-2.5">
               {companyLinks.map(({ label, href, icon: Icon }) => (
                 <li key={href + label}>
                   <Link href={href} className={footerLinkClass}>
-                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500 transition-colors group-hover:text-muted-teal-300" />
+                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-charcoal-500 transition-colors group-hover:text-charcoal-300" />
                     {label}
                   </Link>
                 </li>
@@ -125,16 +104,14 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Col 3: Explore */}
+          {/* Explore */}
           <nav aria-label="Explore links">
-            <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted-teal-500">
-              Explore
-            </h2>
+            <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-charcoal-500">Explore</h2>
             <ul className="space-y-2.5">
               {exploreLinks.map(({ label, href, icon: Icon }) => (
                 <li key={href + label}>
                   <Link href={href} className={footerLinkClass}>
-                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500 transition-colors group-hover:text-muted-teal-300" />
+                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-charcoal-500 transition-colors group-hover:text-charcoal-300" />
                     {label}
                   </Link>
                 </li>
@@ -142,16 +119,14 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Col 4: Connect */}
+          {/* Connect */}
           <nav aria-label="Connect links">
-            <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-muted-teal-500">
-              Connect
-            </h2>
+            <h2 className="mb-4 font-mono text-xs font-medium tracking-[0.12em] uppercase text-charcoal-500">Connect</h2>
             <ul className="space-y-2.5">
               {connectLinks.map(({ label, href, icon: Icon }) => (
                 <li key={href + label}>
                   <Link href={href} className={footerLinkClass}>
-                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500 transition-colors group-hover:text-muted-teal-300" />
+                    <Icon size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-charcoal-500 transition-colors group-hover:text-charcoal-300" />
                     {label}
                   </Link>
                 </li>
@@ -161,21 +136,15 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="mx-gutter border-t border-muted-teal-800" />
+      <div className="mx-gutter border-t border-charcoal-800" />
 
-      {/* Bottom bar */}
-      <div className="flex flex-col gap-3 px-gutter py-5 text-xs text-muted-teal-500 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 px-gutter py-5 text-xs text-charcoal-500 sm:flex-row sm:items-center sm:justify-between">
         <p>© {year} {site.name}. All rights reserved.</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/legal/privacy-policy" className="transition-colors hover:text-honeydew-100">
-            Privacy Policy
-          </Link>
-          <Link href="/legal/terms" className="transition-colors hover:text-honeydew-100">
-            Terms &amp; Conditions
-          </Link>
+          <Link href="/legal/privacy-policy" className="transition-colors hover:text-paper">Privacy Policy</Link>
+          <Link href="/legal/terms" className="transition-colors hover:text-paper">Terms &amp; Conditions</Link>
         </div>
-        <p className="font-mono tracking-[0.06em] text-muted-teal-600 sm:text-right">
+        <p className="font-mono tracking-[0.06em] text-charcoal-600 sm:text-right">
           Engineering Innovation. Enabling Progress.
         </p>
       </div>

@@ -1,7 +1,13 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion, type Variants } from "framer-motion";
 import { Bot, CircuitBoard, Cog, FlaskConical, Layers3 } from "lucide-react";
-import { site } from "@/config/site";
-import { Action, Photo } from "@/components/shared";
+import { Action } from "@/components/shared";
 import { TrustSection } from "@/components/sections/TrustSection";
+import { HeroParallaxHand } from "@/components/sections/HeroParallaxHand";
+
+// ─── static data ─────────────────────────────────────────────────────────────
 
 const chips = [
   { icon: Cog,          label: "Automation Engineering" },
@@ -12,102 +18,302 @@ const chips = [
 ] as const;
 
 const stats = [
-  { value: "5+",    label: "Engineering Domains" },
-  { value: "R&D",   label: "Driven Innovation" },
-  { value: "360°",  label: "Technology Solutions" },
+  { display: "5+",   numeric: 5,    suffix: "+", label: "Engineering Domains" },
+  { display: "R&D",  numeric: null, suffix: "",  label: "Driven Innovation"   },
+  { display: "360°", numeric: 360,  suffix: "°", label: "Technology Solutions"},
 ] as const;
 
-export function HeroSection() {
+// ─── animation primitives ────────────────────────────────────────────────────
+
+// Single, reusable fade-up variant — no nested stagger pyramids
+const item: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+// Container: just controls staggerChildren timing
+function makeList(staggerChildren = 0.07, delayChildren = 0): Variants {
+  return {
+    hidden: {},
+    show: { transition: { staggerChildren, delayChildren } },
+  };
+}
+
+// ─── count-up ────────────────────────────────────────────────────────────────
+
+function CountUp({
+  to,
+  suffix,
+  duration = 1.2,
+}: {
+  to: number;
+  suffix: string;
+  duration?: number;
+}) {
+  const [count, setCount] = useState(0);
+  const spanRef = useRef<HTMLSpanElement>(null);
+  // amount: "0%" means trigger as soon as any part enters the viewport
+  const inView = useInView(spanRef, { once: true, amount: 0 });
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduced) { setCount(to); return; }
+
+    const start = performance.now();
+    let handle: number;
+
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / (duration * 1000), 1);
+      const eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
+      setCount(Math.round(eased * to));
+      if (p < 1) handle = requestAnimationFrame(tick);
+    };
+
+    handle = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(handle);
+  }, [inView, to, duration, reduced]);
+
   return (
-    <section aria-labelledby="hero-title" className="relative isolate flex min-h-screen min-h-svh flex-col overflow-hidden border-b border-line bg-paper pt-(--site-header-height)">
-      <div className="relative isolate flex min-h-[max(25rem,calc(var(--meeting-y)+clamp(8rem,16vw,15rem)))] flex-1 flex-col [--meeting-y:calc(50svh-var(--site-header-height))]">
+    <span ref={spanRef}>
+      {count}
+      {suffix}
+    </span>
+  );
+}
 
-        {/* Circuit trace background */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-3 bg-[url('/images/hero-circuit-traces.svg')] bg-size-[315px_240px] bg-top bg-repeat opacity-[0.12] [mask-image:linear-gradient(to_bottom,black_75%,transparent)] sm:bg-size-[420px_320px] sm:opacity-[0.1]" />
+// ─── hero ─────────────────────────────────────────────────────────────────────
 
-        {/* Decorative SVG drawings */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-2 overflow-hidden">
-          <div className="absolute top-[clamp(2rem,7svh,3.75rem)] left-[5vw] aspect-[8/5] w-[clamp(10rem,min(62vw,29svh),20rem)] bg-[url('/images/hero-board-drawing.svg')] bg-contain bg-no-repeat opacity-[0.34] sm:top-[calc(var(--meeting-y)+clamp(3rem,6vw,6rem))] sm:left-gutter sm:w-[clamp(9rem,27vw,26rem)] sm:opacity-[0.28]" />
-          <div className="absolute top-[calc(var(--meeting-y)+clamp(5rem,8svh,7rem))] right-[4vw] aspect-[8/5] w-[clamp(10rem,min(56vw,27svh),18rem)] bg-[url('/images/hero-signal-drawing.svg')] bg-contain bg-no-repeat opacity-[0.34] sm:top-[calc(var(--meeting-y)+clamp(3.5rem,7vw,7rem))] sm:right-gutter sm:w-[clamp(9rem,27vw,26rem)] sm:opacity-[0.28]" />
-          <span className="absolute top-(--meeting-y) left-1/2 size-6 -translate-1/2 rounded-full border border-dashed border-black/30 before:absolute before:inset-x-0 before:top-1/2 before:border-t before:border-black/20 before:content-[''] after:absolute after:inset-y-0 after:left-1/2 after:border-l after:border-black/20 after:content-['']" />
-        </div>
+export function HeroSection() {
+  const reduced = useReducedMotion();
 
-        {/* Hero image */}
-        <div className="pointer-events-none absolute inset-0 -z-1">
-          <Photo
-            src="/images/hardware-in-reach-transparent.png"
-            alt={site.heroImageAlt}
-            sizes="(max-width: 359px) 592px, (max-width: 407px) 165vw, (max-width: 639px) 672px, 113vw"
-            hero
-            className="absolute top-(--meeting-y) left-1/2 aspect-square w-[clamp(37rem,165vw,42rem)] -translate-x-1/2 -translate-y-1/2 bg-transparent sm:w-[max(113%,36rem)]"
-            imageClassName="object-contain"
-          />
-        </div>
+  // Top content: eyebrow → heading lines → sub-headline → chips
+  // Starts immediately, finishes ~0.65 s in
+  const topList = makeList(0.08, 0.05);
 
-        {/* ── Top text block ───────────────────────────────────────────── */}
-        <div className="relative z-10 w-full px-gutter pt-10 text-center sm:pt-14">
+  // Bottom content: stats → buttons
+  // Starts at 0.3 s so it doesn't feel disconnected from top
+  const bottomList = makeList(0.09, 0.3);
 
+  return (
+    <section
+      aria-labelledby="hero-title"
+      className="
+        relative isolate
+        flex min-h-screen min-h-svh flex-col
+        overflow-hidden
+        border-b border-line
+        bg-[url('/images/Minimal%20Mint%20Circuit%20Technology%20Background.png')]
+        bg-cover bg-center
+        pt-(--site-header-height)
+      "
+    >
+      {/*
+        Inner wrapper:
+        - flex-col so top-text sits at the top, bottom-block sits at the bottom
+        - min-h ensures there is always room for the hand image at center
+        - CSS var --hand-y used by HeroParallaxHand to place the image at visual center
+      */}
+      <div
+        className="
+          relative isolate
+          flex flex-1 flex-col
+          min-h-[max(32rem,100svh-var(--site-header-height))]
+          [--hand-y:calc(50svh_-_var(--site-header-height))]
+        "
+      >
+        {/* Parallax hand (absolutely placed, z-below text) */}
+        <HeroParallaxHand />
+
+        {/* ── Top text ─────────────────────────────────────────────────── */}
+        <motion.div
+          className="relative z-10 w-full px-gutter pt-10 text-center sm:pt-14"
+          variants={topList}
+          initial="hidden"
+          animate="show"
+        >
           {/* Eyebrow */}
-          <p className="mx-auto grid w-fit grid-cols-[minmax(1rem,8vw)_auto_minmax(1rem,8vw)] items-center gap-3 font-mono text-[0.62rem] font-medium leading-5 tracking-[0.15em] text-muted-teal-600 before:h-px before:bg-muted-teal-400/55 before:content-[''] after:h-px after:bg-muted-teal-400/55 after:content-[''] max-[360px]:grid-cols-[0.5rem_auto_0.5rem] max-[360px]:gap-2 max-[360px]:tracking-[0.08em] sm:gap-5 sm:text-xs sm:tracking-[0.22em]">
+          <motion.p
+            variants={item}
+            className="
+              mx-auto grid w-fit
+              grid-cols-[minmax(0.75rem,6vw)_auto_minmax(0.75rem,6vw)]
+              items-center gap-3
+              font-mono text-[0.6rem] font-medium leading-5 tracking-[0.14em]
+              text-copy
+              before:h-px before:bg-copy/40 before:content-['']
+              after:h-px  after:bg-copy/40  after:content-['']
+              sm:gap-5 sm:text-[0.7rem] sm:tracking-[0.22em]
+            "
+          >
             <span>ENGINEER · AUTOMATE · INNOVATE</span>
-          </p>
+          </motion.p>
 
           {/* Heading */}
-          <h1
+          <motion.h1
             id="hero-title"
-            className="mx-auto mt-3 max-w-[20ch] font-display text-[clamp(2.15rem,9.6vw,3.75rem)] font-bold leading-[0.94] tracking-[-0.055em] text-balance text-muted-teal-950 max-[360px]:text-[1.75rem] sm:mt-4 sm:text-[clamp(2rem,8.4vw,3.75rem)] lg:max-w-none lg:text-[clamp(3.75rem,min(6.15vw,9.5svh),5.625rem)]"
+            variants={makeList(0.08, 0)}
+            className="
+              mx-auto mt-3 sm:mt-4
+              font-display font-bold leading-[0.94] tracking-[-0.055em]
+              text-balance text-ink
+              text-[clamp(2rem,9vw,3.5rem)]
+              sm:text-[clamp(2.4rem,7.5vw,3.75rem)]
+              lg:text-[clamp(3.5rem,5.8vw,5.25rem)]
+            "
           >
-            <span className="block">Engineering Ideas.</span>
-            Into <span className="text-muted-teal-500">Intelligent Reality.</span>
-          </h1>
+            <motion.span variants={item} className="block">
+              Engineering Ideas.
+            </motion.span>
+            <motion.span variants={item} className="block">
+              Into{" "}
+              <span className="text-signal">Intelligent Reality.</span>
+            </motion.span>
+          </motion.h1>
 
           {/* Sub-headline */}
-          <p className="mx-auto mt-3 max-w-[43ch] text-sm leading-[1.45] tracking-[-0.015em] text-muted-teal-800 sm:mt-4 sm:max-w-[57ch] sm:text-base">
-            From hardware innovation to intelligent automation, we turn engineering
-            possibilities into practical technology solutions.
-          </p>
+          <motion.p
+            variants={item}
+            className="
+              mx-auto mt-3 sm:mt-4
+              max-w-[42ch] sm:max-w-[54ch]
+              text-sm sm:text-base
+              leading-[1.5] tracking-[-0.01em]
+              text-copy
+            "
+          >
+            From hardware innovation to intelligent automation, we turn
+            engineering possibilities into practical technology solutions.
+          </motion.p>
 
           {/* Capability chips */}
-          <div className="mx-auto mt-6 flex max-w-[42rem] flex-wrap justify-center gap-2 sm:mt-7">
+          <motion.div
+            variants={makeList(0.065, 0)}
+            className="mx-auto mt-5 sm:mt-6 flex max-w-2xl flex-wrap justify-center gap-2"
+          >
             {chips.map(({ icon: Icon, label }) => (
-              <span
+              <motion.span
                 key={label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-muted-teal-200 bg-honeydew-50/80 px-3 py-1 font-mono text-[0.65rem] font-medium tracking-[0.06em] text-muted-teal-700"
+                variants={item}
+                className="
+                  inline-flex items-center gap-1.5
+                  rounded-full border border-line
+                  bg-paper/80 px-3 py-1
+                  font-mono text-[0.63rem] font-medium tracking-[0.06em]
+                  text-ink
+                "
               >
-                <Icon size={11} strokeWidth={1.75} aria-hidden="true" className="text-muted-teal-500" />
+                <Icon
+                  size={11}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="text-copy"
+                />
                 {label}
-              </span>
+              </motion.span>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
+
+        {/* ── Spacer — pushes bottom block down, hand image sits in this gap ── */}
+        <div className="flex-1" aria-hidden="true" />
 
         {/* ── Bottom stats + CTA ───────────────────────────────────────── */}
-        <div className="absolute bottom-8 left-1/2 z-10 w-full max-w-2xl -translate-x-1/2 px-gutter sm:bottom-12">
-
+        <motion.div
+          className="relative z-10 w-full px-gutter pb-16 sm:pb-24"
+          variants={bottomList}
+          initial="hidden"
+          animate="show"
+        >
           {/* Stat row */}
-          <div className="mb-6 flex justify-center gap-6 sm:gap-10">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <p className="font-display text-xl font-bold tracking-[-0.04em] text-muted-teal-700 sm:text-2xl">{value}</p>
-                <p className="mt-0.5 font-mono text-[0.6rem] tracking-[0.1em] text-muted-teal-500 uppercase sm:text-[0.65rem]">{label}</p>
-              </div>
+          <motion.div
+            variants={makeList(0.09, 0)}
+            className="mb-5 sm:mb-6 flex justify-center gap-6 sm:gap-10"
+          >
+            {stats.map(({ display, numeric, suffix, label }) => (
+              <motion.div
+                key={label}
+                variants={item}
+                className="text-center"
+              >
+                <p className="font-display text-xl sm:text-2xl font-bold tracking-[-0.04em] text-forest-700">
+                  {numeric !== null ? (
+                    <CountUp to={numeric} suffix={suffix} />
+                  ) : (
+                    display
+                  )}
+                </p>
+                <p className="mt-0.5 font-mono text-[0.58rem] sm:text-[0.63rem] tracking-widest text-copy uppercase">
+                  {label}
+                </p>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           {/* CTA buttons */}
-          <div className="flex justify-center gap-x-3 max-[360px]:[&_a]:px-1.5 max-[360px]:[&_a]:text-[0.6875rem] max-[360px]:[&_a]:whitespace-nowrap max-[360px]:[&_a>svg]:hidden sm:gap-x-5 max-sm:[&_a]:min-h-10 max-sm:[&_a]:px-2 max-sm:[&_a]:text-xs max-sm:[&_a]:leading-4">
-            <Action href="#capabilities">Explore Our Capabilities</Action>
-            <Action href="#about" variant="link">Discover AddAuto</Action>
-          </div>
-        </div>
+          <motion.div
+            variants={makeList(0.08, 0)}
+            className="
+              flex justify-center gap-x-3 sm:gap-x-5
+              [&_a]:min-h-10 sm:[&_a]:min-h-auto
+              [&_a]:px-3   sm:[&_a]:px-auto
+              [&_a]:text-xs sm:[&_a]:text-sm
+              max-[360px]:[&_a]:px-2
+              max-[360px]:[&_a]:text-[0.65rem]
+              max-[360px]:[&_a>svg]:hidden
+            "
+          >
+            <motion.div variants={item}>
+              <Action href="#capabilities">Explore Our Capabilities</Action>
+            </motion.div>
+            <motion.div variants={item}>
+              <Action href="#about" variant="link">
+                Discover AddAuto
+              </Action>
+            </motion.div>
+          </motion.div>
+        </motion.div>
 
-        {/* Side labels (desktop only) */}
-        <p className="absolute top-[15%] right-gutter hidden border-l border-muted-teal-400/60 pl-3 font-mono text-[0.65rem] leading-5 tracking-[0.16em] text-muted-teal-600 lg:block" aria-hidden="true">
-          PRECISION<br />AUTOMATION<br />INNOVATION
-        </p>
-        <p className="absolute bottom-[12%] left-gutter hidden border-l border-muted-teal-400/60 pl-3 font-mono text-[0.65rem] leading-5 tracking-[0.16em] text-muted-teal-600 lg:block" aria-hidden="true">
-          IDEAS<br />ENGINEERED<br />INTO IMPACT
-        </p>
+        {/* Side labels — desktop only, fade in after main sequence */}
+        <motion.p
+          className="absolute top-[16%] right-gutter hidden lg:block border-l border-edge/60 pl-3 font-mono text-[0.63rem] leading-5 tracking-[0.16em] text-copy"
+          aria-hidden="true"
+          initial={{ opacity: 0, x: 8 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{
+            delay: reduced ? 0 : 0.9,
+            duration: 0.5,
+            ease: "easeOut",
+          }}
+        >
+          PRECISION
+          <br />
+          AUTOMATION
+          <br />
+          INNOVATION
+        </motion.p>
+
+        <motion.p
+          className="absolute bottom-[14%] left-gutter hidden lg:block border-l border-edge/60 pl-3 font-mono text-[0.63rem] leading-5 tracking-[0.16em] text-copy"
+          aria-hidden="true"
+          initial={{ opacity: 0, x: -8 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{
+            delay: reduced ? 0 : 0.9,
+            duration: 0.5,
+            ease: "easeOut",
+          }}
+        >
+          IDEAS
+          <br />
+          ENGINEERED
+          <br />
+          INTO IMPACT
+        </motion.p>
       </div>
 
       <TrustSection />

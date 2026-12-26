@@ -19,9 +19,9 @@ export function MobileNavigation({
   if (!open) return null;
 
   return (
-    <div className="absolute inset-x-0 top-full z-40 max-h-[calc(100svh-var(--site-header-height))] overflow-y-auto border-b border-muted-teal-200 bg-honeydew-50 pb-6 shadow-lg shadow-muted-teal-900/8 lg:hidden">
+    <div className="absolute inset-x-0 top-full z-40 max-h-[calc(100svh-var(--site-header-height))] overflow-y-auto border-b border-line bg-paper pb-6 shadow-lg shadow-ink/8 lg:hidden">
       <nav aria-label="Mobile navigation">
-        <ul className="divide-y divide-muted-teal-100">
+        <ul className="divide-y divide-line">
           {navGroups.map((group) => {
             const Icon = group.icon;
             const isExpanded = expanded === group.label;
@@ -32,9 +32,9 @@ export function MobileNavigation({
                   <Link
                     href={group.href}
                     onClick={onClose}
-                    className="flex min-h-12 items-center gap-3 px-gutter text-sm font-medium text-muted-teal-800 transition-colors hover:text-muted-teal-500"
+                    className="flex min-h-12 items-center gap-3 px-gutter text-sm font-medium text-ink transition-colors hover:text-signal"
                   >
-                    <Icon size={16} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500" />
+                    <Icon size={16} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-copy" />
                     {group.label}
                   </Link>
                 </li>
@@ -45,10 +45,10 @@ export function MobileNavigation({
               <li key={group.label}>
                 <Collapsible.Root
                   open={isExpanded}
-                  onOpenChange={(open) => setExpanded(open ? group.label : null)}
+                  onOpenChange={(o) => setExpanded(o ? group.label : null)}
                 >
-                  <Collapsible.Trigger className="flex min-h-12 w-full items-center gap-3 px-gutter text-left text-sm font-medium text-muted-teal-800 transition-colors hover:text-muted-teal-500">
-                    <Icon size={16} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-500" />
+                  <Collapsible.Trigger className="flex min-h-12 w-full items-center gap-3 px-gutter text-left text-sm font-medium text-ink transition-colors hover:text-signal">
+                    <Icon size={16} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-copy" />
                     <span className="flex-1">{group.label}</span>
                     <ChevronDown
                       size={15}
@@ -60,8 +60,8 @@ export function MobileNavigation({
                       )}
                     />
                   </Collapsible.Trigger>
-                  <Collapsible.Content className="overflow-hidden data-[state=closed]:animate-none data-[state=open]:animate-none">
-                    <ul className="bg-muted-teal-50/60 py-1">
+                  <Collapsible.Content className="overflow-hidden">
+                    <ul className="bg-surface py-1">
                       {group.dropdown.items.map((item) => {
                         const ItemIcon = item.icon;
                         return (
@@ -69,9 +69,9 @@ export function MobileNavigation({
                             <Link
                               href={item.href}
                               onClick={onClose}
-                              className="flex min-h-11 items-center gap-3 pl-[calc(var(--spacing-gutter)+1.75rem)] pr-gutter text-sm text-muted-teal-700 transition-colors hover:text-muted-teal-500"
+                              className="flex min-h-11 items-center gap-3 pl-[calc(var(--spacing-gutter)+1.75rem)] pr-gutter text-sm text-ink transition-colors hover:text-signal"
                             >
-                              <ItemIcon size={14} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted-teal-400" />
+                              <ItemIcon size={14} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-muted" />
                               {item.label}
                             </Link>
                           </li>
@@ -88,7 +88,7 @@ export function MobileNavigation({
           <Link
             href="/contact"
             onClick={onClose}
-            className="flex w-full items-center justify-center gap-2 rounded-md bg-muted-teal-600 px-4 py-3 text-sm font-semibold text-honeydew-50 transition-colors hover:bg-muted-teal-700"
+            className="flex w-full items-center justify-center gap-2 rounded-md bg-brick-ember-600 px-4 py-3 text-sm font-semibold text-paper transition-colors hover:bg-brick-ember-700"
           >
             <Mail size={15} strokeWidth={1.5} aria-hidden="true" />
             Contact Us
